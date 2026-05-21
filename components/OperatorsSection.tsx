@@ -1,13 +1,52 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, ReactNode } from "react";
 
-const OPERATORS = [
+const EmailIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="M2 7l10 7 10-7" />
+  </svg>
+);
+
+const DevIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="16 18 22 12 16 6" />
+    <polyline points="8 6 2 12 8 18" />
+  </svg>
+);
+
+const ProductivityIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+  </svg>
+);
+
+const CreatorIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+  </svg>
+);
+
+interface Operator {
+  id: string;
+  name: string;
+  icon: ReactNode;
+  color: string;
+  glow: string;
+  borderColor: string;
+  badge: string;
+  command: string;
+  steps: string[];
+  result: string;
+}
+
+const OPERATORS: Operator[] = [
   {
     id: "email",
     name: "Email Operator",
-    icon: "✉",
+    icon: <EmailIcon />,
     color: "from-blue-500 to-blue-700",
     glow: "rgba(59,130,246,0.25)",
     borderColor: "rgba(59,130,246,0.2)",
@@ -19,7 +58,7 @@ const OPERATORS = [
   {
     id: "dev",
     name: "Dev Operator",
-    icon: "</>",
+    icon: <DevIcon />,
     color: "from-violet-500 to-purple-700",
     glow: "rgba(139,92,246,0.25)",
     borderColor: "rgba(139,92,246,0.2)",
@@ -31,7 +70,7 @@ const OPERATORS = [
   {
     id: "productivity",
     name: "Productivity Operator",
-    icon: "◈",
+    icon: <ProductivityIcon />,
     color: "from-emerald-500 to-teal-700",
     glow: "rgba(16,185,129,0.25)",
     borderColor: "rgba(16,185,129,0.2)",
@@ -43,7 +82,7 @@ const OPERATORS = [
   {
     id: "creator",
     name: "Creator Operator",
-    icon: "✦",
+    icon: <CreatorIcon />,
     color: "from-orange-500 to-pink-600",
     glow: "rgba(249,115,22,0.25)",
     borderColor: "rgba(249,115,22,0.2)",
@@ -77,8 +116,8 @@ function OperatorCard({ op, isActive, onClick }: {
       {/* Badge */}
       <div className="flex items-center justify-between mb-4">
         <div
-          className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono text-sm bg-gradient-to-br ${op.color}`}
-          style={{ boxShadow: `0 0 16px ${op.glow}` }}
+          className={`w-14 h-14 rounded-2xl flex items-center justify-center bg-linear-to-br ${op.color}`}
+          style={{ boxShadow: `0 0 20px ${op.glow}` }}
         >
           {op.icon}
         </div>
@@ -130,7 +169,7 @@ function OperatorPreview({ op }: { op: typeof OPERATORS[0] }) {
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <div
-          className={`w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-mono bg-gradient-to-br ${op.color}`}
+          className={`w-8 h-8 rounded-lg flex items-center justify-center bg-linear-to-br ${op.color}`}
         >
           {op.icon}
         </div>

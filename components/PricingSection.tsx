@@ -6,7 +6,7 @@ import GlitchButton from "./GlitchButton";
 
 // ── Update SLOTS_TAKEN as purchases come in ──────────────────────────────
 const SLOTS_TOTAL = 200;
-const SLOTS_TAKEN = 143; // update this number as people buy
+const SLOTS_TAKEN = 0; // update this number as people buy
 // ────────────────────────────────────────────────────────────────────────
 
 const FOUNDING_PRICE = 49;

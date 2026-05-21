@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef, useCallback, useState } from "react";
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -59,7 +59,10 @@ export default function AppleDownloadButton({
     <motion.button
       onHoverStart={() => { setHovered(true); scramble(); }}
       onHoverEnd={() => { setHovered(false); reset(); }}
-      onClick={onClick}
+      onClick={() => {
+        document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+        onClick?.();
+      }}
       whileTap={{ scale: 0.97 }}
       className={`inline-flex items-center gap-2.5 rounded-md font-medium select-none cursor-pointer overflow-hidden transition-all duration-200 ${className}`}
       style={{
